@@ -98,31 +98,37 @@
 
   </div>
 
-      <form id="formCadastro" novalidate>
-        <fieldset id="camposCadastro" disabled>
-          <div class="secao">
-  <h3>Comprovante de registro no sistema</h3>
+   
+<form id="formCadastro" novalidate>
 
-  <p>Anexe uma captura de tela do SGC ou S-JA.</p>
+  <!-- COMPROVANTE DE REGISTRO -->
+  <div class="secao">
+    <h3>Comprovante de registro no sistema</h3>
 
-  <div class="campo">
-    <label for="comprovanteSG">Captura de tela do SGC ou S-JA *</label>
+    <p>Anexe uma captura de tela do SGC ou S-JA.</p>
 
-    <input
-      type="file"
-      id="comprovanteSG"
-      name="comprovanteSG"
-      accept=".png,.jpg,.jpeg,image/png,image/jpeg"
-      required
-    >
+    <div class="campo">
+      <label for="comprovanteSG">
+        Captura de tela do SGC ou S-JA *
+      </label>
 
-    <small id="statusComprovante">
-      Anexe uma imagem PNG ou JPG para liberar o formulário.
-    </small>
+      <input
+        type="file"
+        id="comprovanteSG"
+        name="comprovanteSG"
+        accept=".png,.jpg,.jpeg,image/png,image/jpeg"
+        required
+      >
+
+      <small id="statusComprovante">
+        Anexe uma imagem PNG ou JPG para liberar o formulário.
+      </small>
+    </div>
   </div>
-  </div>
 
-        <div class="secao">
+  <!-- DEMAIS CAMPOS DO CADASTRO -->
+  <fieldset id="camposCadastro" disabled>
+    <div class="secao">
           <h3>1. Identificação</h3>
           <div class="campo">
             <label for="cpf">CPF *</label>
