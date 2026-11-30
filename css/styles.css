@@ -345,3 +345,15 @@ p {
   margin-left: auto;
   margin-right: auto;
 }
+.tela-sucesso {
+  line-height: 1.3;
+}
+
+.tela-sucesso p {
+  margin: 4px 0;
+}
+
+.tela-sucesso h2,
+.tela-sucesso h3 {
+  margin: 5px 0;
+}
