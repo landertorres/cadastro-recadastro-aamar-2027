@@ -275,8 +275,8 @@ input.campo-valido {
 /* Tamanho do logotipo no cabeçalho */
 .logo-cabecalho {
   display: block;
-  width: 75px;
-  height: 75px;
+  width: 100px;
+  height: 100px;
   object-fit: contain;
   margin: 0 auto 10px;
 }
