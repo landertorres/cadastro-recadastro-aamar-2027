@@ -16,9 +16,13 @@ body {
   color: white; text-align: center; padding: 34px 18px 38px;
 }
 .marca {
-  width: 58px; height: 58px; margin: 0 auto 12px; border: 2px solid #fff;
-  border-radius: 50%; display: grid; place-items: center; font-weight: 800;
-  letter-spacing: 1px;
+  display: block;
+  width: 90px;
+  height: auto;
+  margin: 0 auto;
+  border: none;
+  border-radius: 0;
+}
 }
 .instituicao { font-size: .82rem; letter-spacing: 1.5px; margin: 0 0 8px; }
 h1 { font-size: clamp(1.35rem, 4vw, 2rem); margin: 0; }
@@ -54,8 +58,16 @@ select:disabled { background: #f0f2f0; color: #87928a; cursor: not-allowed; }
 .sucesso { text-align: center; }
 .sucesso h2 { color: var(--verde); }
 .icone-sucesso {
-  width: 66px; height: 66px; margin: 0 auto 12px; display: grid; place-items: center;
-  border-radius: 50%; background: #e5f4eb; color: var(--verde); font-size: 2.2rem; font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 20px;
+}
+
+.icone-sucesso img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
 }
 .nota-integracao { margin-top: 22px; padding: 12px; border-radius: 8px; background: #fff8e6; color: #75551a; font-size: .88rem; }
 footer { text-align: center; padding: 12px 16px 28px; color: #718078; font-size: .78rem; }
@@ -208,4 +220,8 @@ input.campo-valido {
 
 .assinatura {
   margin-top: 25px;
+}
+
+.titulo-centralizado {
+  text-align: center;
 }
