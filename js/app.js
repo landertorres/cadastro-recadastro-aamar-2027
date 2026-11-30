@@ -221,6 +221,8 @@ dados.comprovanteBase64 = await new Promise((resolve, reject) => {
 });
 
   const resultado = await enviarCadastro(dados);
+  console.log("Dados do cadastro:", dados);
+  console.log("Resultado do envio:", resultado);
 
 if (!resultado.configurado) {
   mensagem.textContent = "Formulário validado, mas o envio para a planilha ainda não foi configurado.";
