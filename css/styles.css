@@ -328,3 +328,12 @@ input.campo-valido {
 p {
   text-align: justify;
 }
+
+.bloco,
+.bloco p,
+.bloco label,
+.bloco li,
+.bloco span {
+  text-align: justify;
+  text-justify: inter-word;
+}
