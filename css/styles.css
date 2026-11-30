@@ -225,3 +225,57 @@ input.campo-valido {
 .titulo-centralizado {
   text-align: center;
 }
+/* Adaptação para smartphones */
+@media (max-width: 600px) {
+
+  body {
+    padding: 12px;
+  }
+
+  .cabecalho {
+    padding: 15px 10px;
+    text-align: center;
+  }
+
+  .cabecalho h1 {
+    font-size: 21px;
+    line-height: 1.3;
+  }
+
+  .instituicao {
+    font-size: 13px;
+  }
+
+  .subtitulo {
+    font-size: 12px;
+  }
+
+  .container,
+  main {
+    width: 100%;
+    max-width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+/* Tamanho do logotipo no cabeçalho */
+.logo-cabecalho {
+  display: block;
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  margin: 0 auto 10px;
+}
