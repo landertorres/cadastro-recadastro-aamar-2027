@@ -325,3 +325,6 @@ input.campo-valido {
     width: 100%;
   }
 }
+p {
+  text-align: justify;
+}
