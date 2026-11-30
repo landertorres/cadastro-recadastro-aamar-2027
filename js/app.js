@@ -196,9 +196,29 @@ form.addEventListener("submit", async (event) => {
   if (!form.reportValidity()) return;
 
   const dados = Object.fromEntries(new FormData(form).entries());
-  dados.cpf = dados.cpf.replace(/\D/g, "");
-  dados.consentimento = document.getElementById("consentimento").checked;
-  dados.dataHora = new Date().toISOString();
+
+dados.cpf = dados.cpf.replace(/\D/g, "");
+dados.consentimento = document.getElementById("consentimento").checked;
+dados.dataHora = new Date().toISOString();
+
+// Preparar comprovante para envio
+const arquivo = document.getElementById("comprovanteSG").files[0];
+
+if (!arquivo) {
+  mensagem.textContent = "Anexe o comprovante antes de continuar.";
+  return;
+}
+
+dados.comprovanteTipo = arquivo.type;
+
+dados.comprovanteBase64 = await new Promise((resolve, reject) => {
+  const leitor = new FileReader();
+
+  leitor.onload = () => resolve(leitor.result);
+  leitor.onerror = () => reject(new Error("Erro ao ler o comprovante."));
+
+  leitor.readAsDataURL(arquivo);
+});
 
   const resultado = await enviarCadastro(dados);
 
@@ -214,16 +234,33 @@ document.getElementById("nomeSucesso").textContent =
 document.getElementById("clubeSucesso").textContent =
   dados.unidade;
 
-// Registrar data e hora
+// Registrar data e hora do cadastro
+const dataHoraRegistro = new Date();
+
 document.getElementById("dataHoraCadastro").textContent =
-  new Date().toLocaleString("pt-BR", {
+  dataHoraRegistro.toLocaleString("pt-BR", {
     dateStyle: "long",
-    timeStyle: "medium"
+    timeStyle: "short"
   });
 
-document.getElementById("resumoSucesso").textContent =
-  `${dados.nome} • ${dados.cargo} • ${dados.ministerio} • ${dados.regiao} • ${dados.distrito} • ${dados.unidade}`;
+document.getElementById("nomeSucesso").textContent =
+  dados.nome || "";
 
+document.getElementById("cargoSucesso").textContent =
+  dados.cargo || "";
+
+document.getElementById("ministerioSucesso").textContent =
+  dados.ministerio || "";
+
+document.getElementById("regiaoSucesso").textContent =
+  dados.regiao || "";
+
+document.getElementById("distritoSucesso").textContent =
+  dados.distrito || "";
+
+document.getElementById("clubeSucesso").textContent =
+  dados.unidade || "";
+  
 painelFormulario.hidden = true;
 telaSucesso.hidden = false;
 });
@@ -265,3 +302,16 @@ comprovanteSG.addEventListener("change", () => {
 
   camposCadastro.disabled = false;
 });
+// Registrar o aplicativo PWA
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./service-worker.js")
+      .then(() => {
+        console.log("PWA AAmaR ativado com sucesso!");
+      })
+      .catch((erro) => {
+        console.error("Erro ao ativar PWA:", erro);
+      });
+  });
+}

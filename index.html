@@ -115,10 +115,10 @@
 
     <p>Anexe uma captura de tela do SGC ou S-JA.</p>
 
-   <div class="campo">
-    <label for="comprovanteSG">
-    Captura de tela do SGC ou S-JA *
-    </label>
+    <div class="campo">
+     <label for="comprovanteSG">
+     Captura de tela do SGC ou S-JA *
+     </label>
 
     <input
     type="file"
@@ -215,61 +215,71 @@
 <p class="mensagem" id="mensagemFormulario" role="status"></p>
 <button class="botao" type="submit">FINALIZAR CADASTRO</button>
 </form>
-</section>
+<section id="telaSucesso" class="tela-sucesso" hidden>
 
-    <section class="painel sucesso" id="telaSucesso" hidden>
-      <div class="icone-sucesso">✓</div>
-      <h2>Parabéns!</h2>
-      <p><strong>Seus dados foram validados.</strong></p>
-      <p id="resumoSucesso"></p>
-      <p class="nota-integracao">Esta versão de demonstração ainda não envia os dados para uma planilha. A integração será configurada após a escolha entre Google Drive e OneDrive.</p>
-      <button class="botao secundario" id="novoCadastro" type="button">VOLTAR AO FORMULÁRIO</button>
-    </section>
-  </main>
-
-  <section id="telaSucesso" class="tela-sucesso" hidden>
-  
-    <div class="icone-sucesso">
-  <img src="./img/logo.png" alt="Logotipo AAmaR">
+  <div class="icone-sucesso">
+    <img src="./img/logo.png" alt="Logotipo AAmaR">
   </div>
 
   <h2>Parabéns!</h2>
 
-  <h3>Cadastro concluído com sucesso!</h3>
+  <p><strong>Seus dados foram validados.</strong></p>
 
-  <p>
-    Seus dados foram recebidos e encaminhados para análise
-    da Coordenação do SGC/S-JA (AAmaR).
+<div class="identificacao-sucesso">
+
+  <p><strong id="nomeSucesso"></strong></p>
+
+  <p><strong>Cargo:</strong><br>
+    <span id="cargoSucesso"></span>
   </p>
 
-  <h4>O que acontece agora?</h4>
-
-  <p>
-    Aguarde a análise das informações. Caso necessário,
-    a equipe responsável entrará em contato pelo e-mail informado.
+  <p><strong>Ministério:</strong><br>
+    <span id="ministerioSucesso"></span>
   </p>
 
-  <p class="status-sucesso">CADASTRO ENVIADO</p>
+  <p><strong>Região:</strong><br>
+    <span id="regiaoSucesso"></span>
+  </p>
+
+  <p><strong>Distrito:</strong><br>
+    <span id="distritoSucesso"></span>
+  </p>
+
+  <p><strong>Clube/Sociedade:</strong><br>
+    <span id="clubeSucesso"></span>
+  </p>
+
+</div>
+
+  <div class="data-hora-sucesso">
+    <strong>Data e hora do cadastro:</strong><br>
+    <span id="dataHoraCadastro"></span>
+  </div>
+
+  <div class="nota-atencao">
+    <h3>ATENÇÃO!</h3>
+
+    <p>
+      Ao receber seu acesso, você terá 30 dias para inserir
+      sua carta de recomendação e o atestado de antecedentes
+      criminais no módulo Ranking.
+    </p>
+
+    <p>
+      O não preenchimento poderá ocasionar a suspensão
+      do seu acesso até a regularização.
+    </p>
+  </div>
 
   <p class="assinatura">
     Atenciosamente,<br>
     <strong>Secretaria AAmaR</strong>
   </p>
-  <div class="identificacao-sucesso">
-  <p>
-    <strong>Nome:</strong>
-    <span id="nomeSucesso"></span>
-  </p>
 
-  <p>
-    <strong>Clube/Sociedade:</strong>
-    <span id="clubeSucesso"></span>
-  </p>
-</div>
-<div class="data-hora-sucesso">
-  <strong>Data e hora do cadastro:</strong>
-  <span id="dataHoraCadastro"></span>
-</div>
+  <button class="botao secundario" id="novoCadastro" type="button">
+    VOLTAR AO FORMULÁRIO
+  </button>
+
 </section>
 
   <footer>

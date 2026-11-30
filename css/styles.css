@@ -275,8 +275,8 @@ input.campo-valido {
 /* Tamanho do logotipo no cabeçalho */
 .logo-cabecalho {
   display: block;
-  width: 100px;
-  height: 100px;
+  width: 75px;
+  height: 75px;
   object-fit: contain;
   margin: 0 auto 10px;
 }
@@ -328,7 +328,6 @@ input.campo-valido {
 p {
   text-align: justify;
 }
-
 .bloco,
 .bloco p,
 .bloco label,
@@ -356,4 +355,50 @@ p {
 .tela-sucesso h2,
 .tela-sucesso h3 {
   margin: 5px 0;
+}
+/* Tela de confirmação do cadastro */
+.tela-sucesso {
+  text-align: center;
+  line-height: 1.25;
+  padding: 15px;
+}
+
+.tela-sucesso .icone-sucesso img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+
+.tela-sucesso h2 {
+  margin: 5px 0;
+}
+
+.tela-sucesso p {
+  margin: 5px 0;
+}
+
+.identificacao-sucesso,
+.data-hora-sucesso {
+  text-align: center;
+  margin: 8px 0;
+}
+
+.identificacao-sucesso p {
+  margin: 5px 0;
+}
+
+.nota-atencao {
+  text-align: justify;
+  margin: 12px 0;
+  line-height: 1.3;
+}
+
+.nota-atencao h3 {
+  text-align: left;
+  margin-bottom: 5px;
+}
+
+.assinatura {
+  text-align: center;
+  margin: 10px 0;
 }

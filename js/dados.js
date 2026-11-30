@@ -445,12 +445,6 @@ const BASE_LOCAL = [
   },
   {
     "ministerio": "AVENTUREIROS",
-    "regiao": "04ª R – ÁREA 2 / DBV AM",
-    "distrito": "INSTITUIÇÕES",
-    "unidade": "STAFFS AVENTURI"
-  },
-  {
-    "ministerio": "AVENTUREIROS",
     "regiao": "05ª R – ÁREA 2 / AVT AM",
     "distrito": "OSVALDO FROTA",
     "unidade": "PEQUENOS SENTINELAS"
@@ -985,7 +979,7 @@ const BASE_LOCAL = [
   },
   {
     "ministerio": "AVENTUREIROS",
-    "regiao": "14ª R – ÁREA 5 / DBV AM",
+    "regiao": "14ª R – ÁREA 5 / AVT AM",
     "distrito": "BARREIRINHA",
     "unidade": "CORDEIRINHOS DO MASSAUARI"
   },
@@ -1633,13 +1627,13 @@ const BASE_LOCAL = [
   },
   {
     "ministerio": "AVENTUREIROS",
-    "regiao": "13ª R – ÁREA 5 / DBV AM",
+    "regiao": "13ª R – ÁREA 5 / AVT AM",
     "distrito": "BARREIRINHA",
     "unidade": "OVELHINHAS DO SENHOR"
   },
   {
     "ministerio": "AVENTUREIROS",
-    "regiao": "13ª R – ÁREA 5 / DBV AM",
+    "regiao": "13ª R – ÁREA 5 / AVT AM",
     "distrito": "BARREIRINHA",
     "unidade": "SOLDADINHOS DA SELVA"
   },
@@ -1647,10 +1641,10 @@ const BASE_LOCAL = [
     "ministerio": "AVENTUREIROS",
     "regiao": "10ª R – ÁREA 4 / DBV AM",
     "distrito": "BARCELOS",
-    "unidade": "ATALAIAS DO RIO NEGRO - 60ª"
+    "unidade": "ATALAIAS DO RIO NEGRO"
   },
   {
-    "ministerio": "AVENTUREIROS",
+    "ministerio": "DESBRAVADORES",
     "regiao": "09ª R – ÁREA 4 / DBV AM",
     "distrito": "BOA VISTA DO RAMOS",
     "unidade": "ESTRELAS DE ÓRION"

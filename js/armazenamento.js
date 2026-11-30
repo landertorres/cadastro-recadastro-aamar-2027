@@ -1,21 +1,44 @@
-// Cole aqui a URL gerada na implantação do Google Apps Script (termina com /exec)
-const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbybyRVag1JkUDBeh0iSXfNtA1ZWtKM_ZSeS7blnIfLW2LL_W6Ip2Yel5FqVzf2MeIcLMw/exec";
+
+// URL da Edge Function do Supabase
+const URL_SUPABASE =
+  "https://bjajdjsbjitqjfhlvtjp.supabase.co/functions/v1/enviar-cadastro";
+
+// Chave pública (anon/publishable) do Supabase
+const CHAVE_PUBLICA_SUPABASE = "sb_publishable_a9jIspNqtiAsmCn0yeic6A_OK4Ppd4R";
 
 async function enviarCadastro(dados) {
   try {
-    // O mode: "no-cors" evita bloqueios de segurança do navegador ao enviar para o Google
-    await fetch(URL_PLANILHA, {
+    const resposta = await fetch(URL_SUPABASE, {
       method: "POST",
-      mode: "no-cors",
       headers: {
-        "Content-Type": "text/plain;charset=utf-8"
+        "Content-Type": "application/json",
+        "apikey": CHAVE_PUBLICA_SUPABASE,
+        
       },
       body: JSON.stringify(dados)
     });
 
-    return { configurado: true, sucesso: true };
+    const resultado = await resposta.json();
+
+    if (!resposta.ok || resultado.sucesso !== true) {
+      throw new Error(
+        resultado.mensagem || "Não foi possível enviar o cadastro."
+      );
+    }
+
+    return {
+      configurado: true,
+      sucesso: true,
+      mensagem: resultado.mensagem
+    };
+
   } catch (erro) {
-    console.error("Erro ao enviar cadastro para a planilha:", erro);
-    return { configurado: true, sucesso: false, erro: erro };
+    console.error("Erro ao enviar cadastro:", erro);
+
+    return {
+      configurado: true,
+      sucesso: false,
+      erro: erro.message
+    };
   }
 }
