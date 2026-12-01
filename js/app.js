@@ -220,30 +220,26 @@ dados.comprovanteBase64 = await new Promise((resolve, reject) => {
   leitor.readAsDataURL(arquivo);
 });
 
-  const resultado = await enviarCadastro(dados);
-  console.log("Dados do cadastro:", dados);
-  console.log("Resultado do envio:", resultado);
+    
+const resultado = await enviarCadastro(dados);
 
-if (!resultado.configurado) {
-  mensagem.textContent = "Formulário validado, mas o envio para a planilha ainda não foi configurado.";
+console.log("Dados do cadastro:", dados);
+console.log("Campos recebidos:", Object.keys(dados));
+console.log("Resultado do envio:", resultado);
+
+// VERIFICAR O RESULTADO DO ENVIO
+
+if (!resultado.configurado || !resultado.sucesso) {
+  mensagem.textContent =
+    resultado.erro ||
+    resultado.mensagem ||
+    "Não foi possível concluir o cadastro.";
   return;
 }
 
-// Preencher os dados da tela de sucesso
-document.getElementById("nomeSucesso").textContent =
-  dados.nome;
+console.log("PASSOU PELA VALIDAÇÃO!");
 
-document.getElementById("clubeSucesso").textContent =
-  dados.unidade;
-
-// Registrar data e hora do cadastro
-const dataHoraRegistro = new Date();
-
-document.getElementById("dataHoraCadastro").textContent =
-  dataHoraRegistro.toLocaleString("pt-BR", {
-    dateStyle: "long",
-    timeStyle: "short"
-  });
+// PREPARAR A TELA DE BOAS-VINDAS
 
 document.getElementById("nomeSucesso").textContent =
   dados.nome || "";
@@ -262,9 +258,24 @@ document.getElementById("distritoSucesso").textContent =
 
 document.getElementById("clubeSucesso").textContent =
   dados.unidade || "";
-  
+
+// DATA E HORA DO CADASTRO
+
+document.getElementById("dataHoraCadastro").textContent =
+  new Date(dados.dataHora || Date.now()).toLocaleString("pt-BR", {
+    dateStyle: "long",
+    timeStyle: "short"
+  });
+
+// EXIBIR A TELA DE BOAS-VINDAS
+
 painelFormulario.hidden = true;
 telaSucesso.hidden = false;
+
+console.log("Tela de boas-vindas exibida.");
+console.log("Nome:", document.getElementById("nomeSucesso").textContent);
+console.log("Tela visível:", !telaSucesso.hidden);
+
 });
 
 document.getElementById("novoCadastro").addEventListener("click", () => {
