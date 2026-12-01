@@ -233,7 +233,10 @@ if (!resultado.configurado || !resultado.sucesso) {
 
   const erro = resultado.erro || resultado.mensagem || "";
 
-  if (erro.includes("CPF já possui um cadastro")) {
+  if (
+  erro.toLowerCase().includes("cpf") &&
+  erro.toLowerCase().includes("cadastro")
+) {
 
     mensagem.innerHTML = `
       <strong>CPF JÁ CADASTRADO!</strong><br><br>
@@ -292,23 +295,13 @@ console.log("Nome:", document.getElementById("nomeSucesso").textContent);
 console.log("Tela visível:", !telaSucesso.hidden);
 });
 
-
-const botaoNovoCadastro = document.getElementById("novoCadastro");
-
-if (botaoNovoCadastro) {
-  botaoNovoCadastro.addEventListener("click", () => {
-    form.reset();
-    limparAbaixo(1);
-    mensagem.textContent = "";
-    telaSucesso.hidden = true;
-    painelFormulario.hidden = false;
-    
-    camposCadastro.disabled = true;
-    statusComprovante.textContent =
-      "Anexe uma imagem PNG ou JPG para liberar o formulário.";
-  });
-}
-
+document.getElementById("novoCadastro").addEventListener("click", () => {
+  form.reset();
+  limparAbaixo(1);
+  mensagem.textContent = "";
+  telaSucesso.hidden = true;
+  painelFormulario.hidden = false;
+});
 // Controle do comprovante de registro
 const comprovanteSG = document.getElementById("comprovanteSG");
 const camposCadastro = document.getElementById("camposCadastro");
@@ -340,27 +333,6 @@ comprovanteSG.addEventListener("change", () => {
   camposCadastro.disabled = false;
 });
 
-
-  if (!arquivo) {
-    statusComprovante.textContent =
-      "Anexe uma imagem PNG ou JPG para liberar o formulário.";
-    return;
-  }
-
-  const tiposPermitidos = ["image/png", "image/jpeg"];
-
-  if (!tiposPermitidos.includes(arquivo.type)) {
-    comprovanteSG.value = "";
-    statusComprovante.textContent =
-      "Arquivo inválido. Envie somente PNG ou JPG.";
-    return;
-  }
-
-  statusComprovante.textContent =
-    "Comprovante anexado! Os demais campos foram liberados.";
-
-  camposCadastro.disabled = false;
-});
 // Registrar o aplicativo PWA
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
