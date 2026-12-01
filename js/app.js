@@ -292,65 +292,23 @@ console.log("Nome:", document.getElementById("nomeSucesso").textContent);
 console.log("Tela visível:", !telaSucesso.hidden);
 });
 
-// ENVIAR CÓPIA DO CADASTRO POR E-MAIL
 
-document.getElementById("enviarCadastroEmail").addEventListener("click", () => {
+const botaoNovoCadastro = document.getElementById("novoCadastro");
 
-  const emailDestino = document.getElementById("emailDestino").value.trim();
+if (botaoNovoCadastro) {
+  botaoNovoCadastro.addEventListener("click", () => {
+    form.reset();
+    limparAbaixo(1);
+    mensagem.textContent = "";
+    telaSucesso.hidden = true;
+    painelFormulario.hidden = false;
+    
+    camposCadastro.disabled = true;
+    statusComprovante.textContent =
+      "Anexe uma imagem PNG ou JPG para liberar o formulário.";
+  });
+}
 
-  if (!emailDestino) {
-    alert("Digite o e-mail de destino.");
-    return;
-  }
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailDestino)) {
-    alert("Digite um endereço de e-mail válido.");
-    return;
-  }
-
-  const nome = document.getElementById("nomeSucesso").textContent;
-  const cargo = document.getElementById("cargoSucesso").textContent;
-  const ministerio = document.getElementById("ministerioSucesso").textContent;
-  const regiao = document.getElementById("regiaoSucesso").textContent;
-  const distrito = document.getElementById("distritoSucesso").textContent;
-  const clube = document.getElementById("clubeSucesso").textContent;
-  const dataHora = document.getElementById("dataHoraCadastro").textContent;
-
-  const assunto = "Cópia do meu cadastro - AAmaR 2027";
-
-  const corpo = `
-  Olá!
-
-  Segue a cópia dos dados do seu cadastro de 2027:
-
-  Nome completo: ${nome}
-  Cargo: ${cargo}
-  Ministério: ${ministerio}
-  Região: ${regiao}
-  Distrito: ${distrito}
-  Clube/Sociedade: ${clube}
-  Data e hora do cadastro: ${dataHora}
-
-  Atenciosamente,
-  Lander Torres
-  Coordenador SGC/S-JA AAmaR
-  `;
-
-  const link = "mailto:" + encodeURIComponent(emailDestino) +
-    "?subject=" + encodeURIComponent(assunto) +
-    "&body=" + encodeURIComponent(corpo);
-
-  window.location.href = link;
-
-});
-
-document.getElementById("novoCadastro").addEventListener("click", () => {
-  form.reset();
-  limparAbaixo(1);
-  mensagem.textContent = "";
-  telaSucesso.hidden = true;
-  painelFormulario.hidden = false;
-});
 // Controle do comprovante de registro
 const comprovanteSG = document.getElementById("comprovanteSG");
 const camposCadastro = document.getElementById("camposCadastro");
@@ -360,6 +318,28 @@ comprovanteSG.addEventListener("change", () => {
   const arquivo = comprovanteSG.files[0];
 
   camposCadastro.disabled = true;
+
+  if (!arquivo) {
+    statusComprovante.textContent =
+      "Anexe uma imagem PNG ou JPG para liberar o formulário.";
+    return;
+  }
+
+  const tiposPermitidos = ["image/png", "image/jpeg"];
+
+  if (!tiposPermitidos.includes(arquivo.type)) {
+    comprovanteSG.value = "";
+    statusComprovante.textContent =
+      "Arquivo inválido. Envie somente PNG ou JPG.";
+    return;
+  }
+
+  statusComprovante.textContent =
+    "Comprovante anexado! Os demais campos foram liberados.";
+
+  camposCadastro.disabled = false;
+});
+
 
   if (!arquivo) {
     statusComprovante.textContent =
