@@ -215,6 +215,7 @@
 <p class="mensagem" id="mensagemFormulario" role="status"></p>
 <button class="botao" type="submit">FINALIZAR CADASTRO</button>
 </form>
+
 <section id="telaSucesso" class="tela-sucesso" hidden>
 
   <div class="icone-sucesso">
@@ -223,37 +224,31 @@
 
   <h2>Parabéns!</h2>
 
-  <p><strong>Seus dados foram validados.</strong></p>
-
-<div class="identificacao-sucesso">
-
-  <p><strong id="nomeSucesso"></strong></p>
-
-  <p><strong>Cargo:</strong><br>
-    <span id="cargoSucesso"></span>
+  <p class="mensagem-sucesso">
+    <strong>Seus dados foram validados!</strong>
   </p>
 
-  <p><strong>Ministério:</strong><br>
-    <span id="ministerioSucesso"></span>
-  </p>
+  <div class="identificacao-sucesso">
 
-  <p><strong>Região:</strong><br>
-    <span id="regiaoSucesso"></span>
-  </p>
+    <p class="nome-sucesso" id="nomeSucesso"></p>
 
-  <p><strong>Distrito:</strong><br>
-    <span id="distritoSucesso"></span>
-  </p>
+    <div class="detalhes-sucesso">
+      <p><strong>Cargo:</strong> <span id="cargoSucesso"></span></p>
 
-  <p><strong>Clube/Sociedade:</strong><br>
-    <span id="clubeSucesso"></span>
-  </p>
+      <p><strong>Ministério:</strong> <span id="ministerioSucesso"></span></p>
 
-</div>
+      <p><strong>Região:</strong> <span id="regiaoSucesso"></span></p>
+
+      <p><strong>Distrito:</strong> <span id="distritoSucesso"></span></p>
+
+      <p><strong>Clube/Sociedade:</strong> <span id="clubeSucesso"></span></p>
+    </div>
+
+  </div>
 
   <div class="data-hora-sucesso">
-    <strong>Data e hora do cadastro:</strong><br>
-    <span id="dataHoraCadastro"></span>
+    <strong>Data e hora do cadastro:</strong>
+    <p id="dataHoraCadastro"></p>
   </div>
 
   <div class="nota-atencao">
@@ -281,6 +276,7 @@
   </button>
 
 </section>
+
 
   <footer>
     <p>ASSOCIAÇÃO AMAZONAS RORAIMA – AAmaR</p>
