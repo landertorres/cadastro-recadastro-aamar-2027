@@ -271,11 +271,9 @@ document.getElementById("dataHoraCadastro").textContent =
 
 painelFormulario.hidden = true;
 telaSucesso.hidden = false;
-
 console.log("Tela de boas-vindas exibida.");
 console.log("Nome:", document.getElementById("nomeSucesso").textContent);
 console.log("Tela visível:", !telaSucesso.hidden);
-
 });
 
 document.getElementById("novoCadastro").addEventListener("click", () => {

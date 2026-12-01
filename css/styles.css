@@ -143,88 +143,122 @@ input.campo-valido {
   font-size: 0.9rem;
   color: #666;
 }
-/* TELA DE SUCESSO */
+
+/* ==============================
+   TELA DE BOAS-VINDAS AAmaR
+============================== */
+
+.tela-sucesso[hidden] {
+  display: none !important;
+}
+
+.tela-sucesso:not([hidden]) {
+  display: block;
+}
+
 .tela-sucesso {
-  max-width: 650px;
-  margin: 40px auto;
-  padding: 35px 25px;
-  background: #ffffff;
-  border-radius: 18px;
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 24px 20px;
+  box-sizing: border-box;
   text-align: center;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+  line-height: 1.4;
 }
 
-.icone-sucesso {
-  width: 75px;
-  height: 75px;
-  margin: 0 auto 20px;
-  border-radius: 50%;
-  background: #e5f7eb;
-  color: #16833b;
-  font-size: 48px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.tela-sucesso h2 {
-  color: #16833b;
-  font-size: 30px;
+.tela-sucesso .icone-sucesso {
   margin-bottom: 10px;
 }
 
-.tela-sucesso h3 {
-  color: #263238;
-  font-size: 21px;
-  margin-bottom: 18px;
+.tela-sucesso .icone-sucesso img {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
 }
 
-.tela-sucesso h4 {
-  margin-top: 25px;
-  color: #263238;
+.tela-sucesso h2 {
+  margin: 8px 0;
+  font-size: 26px;
 }
 
-.tela-sucesso p {
-  line-height: 1.6;
-  color: #555;
+.mensagem-sucesso {
+  margin: 8px 0 20px;
 }
 
-.status-sucesso {
-  display: inline-block;
-  margin: 25px 0;
-  padding: 10px 22px;
-  background: #e5f7eb;
-  color: #16833b !important;
-  border-radius: 30px;
+.identificacao-sucesso {
+  margin: 18px 0;
+  text-align: center;
+}
+
+.nome-sucesso {
+  font-size: 20px;
   font-weight: bold;
+  margin-bottom: 16px;
 }
 
-.identificacao-sucesso,
+.detalhes-sucesso p {
+  margin: 9px 0;
+}
+
 .data-hora-sucesso {
-  margin-top: 20px;
-  padding: 15px;
-  background: #f4f7f5;
-  border-radius: 10px;
-  text-align: left;
+  margin: 20px 0;
+  text-align: center;
 }
 
-.identificacao-sucesso p {
+.data-hora-sucesso p {
+  margin: 6px 0;
+}
+
+.nota-atencao {
+  margin: 22px 0;
+  padding: 14px;
+  border: 1px solid #d6a84b;
+  border-radius: 8px;
+  text-align: justify;
+  line-height: 1.5;
+}
+
+.nota-atencao h3 {
+  text-align: left;
+  margin: 0 0 8px;
+}
+
+.nota-atencao p {
   margin: 8px 0;
 }
 
-.data-hora-sucesso {
-  text-align: center;
-  line-height: 1.8;
-}
-
 .assinatura {
-  margin-top: 25px;
-}
-
-.titulo-centralizado {
+  margin: 20px 0;
   text-align: center;
 }
+
+#novoCadastro {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 20px auto 0;
+}
+
+/* Ajustes para celulares */
+@media (max-width: 480px) {
+  .tela-sucesso {
+    padding: 18px 14px;
+    margin: 10px auto;
+  }
+
+  .tela-sucesso h2 {
+    font-size: 23px;
+  }
+
+  .nome-sucesso {
+    font-size: 18px;
+  }
+
+  .nota-atencao {
+    padding: 12px;
+  }
+}
+
 /* Adaptação para smartphones */
 @media (max-width: 600px) {
 
@@ -379,7 +413,7 @@ p {
 
 .identificacao-sucesso,
 .data-hora-sucesso {
-  text-align: center;
+  text-align: left;
   margin: 8px 0;
 }
 
@@ -401,4 +435,17 @@ p {
 .assinatura {
   text-align: center;
   margin: 10px 0;
+}
+/* AVISO DE CPF JÁ CADASTRADO */
+.erro-cpf-duplicado {
+  display: block;
+  background: #fff0f0;
+  color: #b42318;
+  border: 1px solid #e0a09a;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 15px 0;
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.5;
 }
