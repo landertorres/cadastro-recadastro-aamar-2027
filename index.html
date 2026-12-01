@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176b45">
+  <title>Cadastro e Recadastro Anual | AAmaR</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/dados.js" defer></script>
+  <script src="js/armazenamento.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./img/logo.png">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Cadastro AAmaR">
+  <link rel="apple-touch-icon" href="./img/icon-192.png">
+</head>
+<body>
+  <header class="cabecalho">
+  <img class="logo-cabecalho" src="./img/logo.png" alt="Logo AAmaR">
+
+  <p class="instituicao">ASSOCIAÇÃO AMAZONAS RORAIMA</p>
+  <h1>CADASTRO E RECADASTRO ANUAL</h1>
+  <p class="subtitulo">Diretores de Clubes e Diretores de Jovens</p>
+  </header>
+
+  <main class="container">
+    <section class="painel" id="painelFormulario">
+  
+  <div class="orientacoes-cadastro">
+
+  <h2 class="titulo-centralizado">
+  Pré-cadastro de Diretor(a) e Secretário(a)
+  </h2>
+
+  <p>
+    Este formulário é destinado exclusivamente aos
+    <strong>Diretores(as) e Secretários(as)</strong>
+    dos ministérios de Aventureiros, Desbravadores e Jovens.
+  </p>
+
+  <p>
+    Preencha todas as informações com atenção.
+    Os dados enviados serão analisados pela Associação Amazonas Roraima,
+    responsável pela avaliação e validação do pré-cadastro.
+  </p>
+
+    <h3><strong>Orientações importantes</strong></h3>
+
+<ol>
+  <li>
+    1. Antes de iniciar, é necessário requisitar conta no sistema
+    correspondente ao seu ministério e salve sua senha de acesso.
+  </li>
+
+  <li>
+    2. Acesse o sistema correspondente, insira seus dados e faça uma
+    captura de tela (print) da página de registro de comprovação para o Ranking do campo.
+  </li>
+
+  <li>
+    3. A anexe a captura de tela (print) no campo indicado no formulário.
+    <strong>O envio do comprovante será obrigatório para liberar os demais campos 
+    do fomulário e concluir o pré-cadastro.</strong>
+  </li>
+</ol>
+
+<div class="sistemas-registro">
+  <h3>Acesse seu sistema SGC ou S-JA</h3>
+
+  <p>
+    <strong>MDA – SGC</strong><br>
+    Aventureiros e Desbravadores<br>
+    <a href="https://sg.sdasystems.org/cms/registro.php?lang=pt_br&pais=1"
+       target="_blank" rel="noopener noreferrer">
+      Acessar registro MDA (SGC)
+    </a>
+  </p>
+
+  <p>
+    <strong>MJ – S-JA</strong><br>
+    Jovens<br>
+    <a href="https://sg.sdasystems.org/ymms/registro.php?lang=pt_br&pais=1"
+       target="_blank" rel="noopener noreferrer">
+      Acessar registro MJ (S-JA)
+    </a>
+  </p>
+</div>
+    <li>
+      O envio deste pré-cadastro não garante aprovação automática.
+      A confirmação dependerá da análise da Associação Amazonas Roraima.
+      Após análise será enviados no seu email a confirmação e liberação dos módulos 
+    </li>
+  </ol>
+
+  <p class="alerta-orientacao">
+    <strong>Atenção:</strong> somente pessoas que exercem a função de
+    Diretor(a) ou Secretário(a) estão autorizadas a preencher
+    este formulário.
+  </p>
+
+  <p class="campos-obrigatorios">
+    Os campos marcados com (*) são obrigatórios.
+  </p>
+
+  </div>
+
+   
+<form id="formCadastro" novalidate>
+
+  <!-- COMPROVANTE DE REGISTRO -->
+  <div class="secao">
+    <h3>Comprovante de pré-cadastro no sistema</h3>
+
+    <p>Anexe uma captura de tela do SGC ou S-JA.</p>
+
+    <div class="campo">
+     <label for="comprovanteSG">
+     Captura de tela do SGC ou S-JA *
+     </label>
+
+    <input
+    type="file"
+    id="comprovanteSG"
+    name="comprovanteSG"
+    accept=".png,.jpg,.jpeg,image/png,image/jpeg"
+    required
+    >
+</div>
+
+      <small id="statusComprovante">
+        Anexe uma imagem PNG ou JPG para liberar o formulário.
+      </small>
+    </div>
+  </div>
+
+  <!-- DEMAIS CAMPOS DO CADASTRO -->
+  <fieldset id="camposCadastro" disabled>
+    <div class="secao">
+          <h3>1. Identificação</h3>
+          <div class="campo">
+            <label for="cpf">CPF *</label>
+            <input id="cpf" name="cpf" type="text" inputmode="numeric"
+              placeholder="000.000.000-00" maxlength="14" autocomplete="off" required>
+            <small class="erro" id="erroCpf"></small>
+          </div>
+          <div class="campo">
+  <label for="nome">Nome completo *</label>
+
+  <input
+    id="nome"
+    name="nome"
+    type="text"
+    maxlength="160"
+    placeholder="Digite seu nome completo"
+    autocomplete="name"
+    style="text-transform: uppercase;"
+    oninput="this.value = this.value.toLocaleUpperCase('pt-BR')"
+    required
+    >
+    </div>
+
+        <div class="secao">
+          <h3>2. Informações do ministério</h3>
+          <div class="campo">
+            <label for="ministerio">Ministério *</label>
+            <select id="ministerio" name="ministerio" required>
+              <option value="">Selecione o ministério</option>
+              <option value="AVENTUREIROS">AVENTUREIROS</option>
+              <option value="DESBRAVADORES">DESBRAVADORES</option>
+              <option value="JOVENS">JOVENS</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="regiao">Região *</label>
+            <select id="regiao" name="regiao" disabled required>
+              <option value="">Selecione primeiro o ministério</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="distrito">Distrito *</label>
+            <select id="distrito" name="distrito" disabled required>
+              <option value="">Selecione primeiro a região</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="unidade">Clube/Sociedade *</label>
+            <select id="unidade" name="unidade" disabled required>
+              <option value="">Selecione primeiro o distrito</option>
+            </select>
+          </div>
+        </div>    
+
+        <div class="secao">
+          <h3>3. Cargo</h3>
+          <div class="campo">
+            <label for="cargo">Selecione o cargo *</label>
+            <select id="cargo" name="cargo" required>
+             <option value="">Selecione o cargo</option>
+             <option value="DIRETOR(A)">DIRETOR(A)</option>
+             <option value="SECRETÁRIO(A)">SECRETÁRIO(A)</option>
+             </select>
+            </div>
+        </div>
+          <div class="secao">
+  <h3>4. Termo de consentimento para tratamento de dados</h3>
+
+  <div class="termo-consentimento">
+    <p>As informações fornecidas neste formulário serão utilizadas pela Associação Amazonas Roraima (AAmaR) para realizar e administrar o cadastro e o recadastro de diretores, organizar os vínculos com o Ministério, a Região, o Distrito e o Clube/Sociedade, e manter os registros administrativos correspondentes.</p>
+
+    <p>Os dados deverão ser acessados apenas por pessoas autorizadas e utilizados para as finalidades relacionadas a este cadastro, observadas as regras aplicáveis de proteção de dados pessoais.</p>
+  </div>
+
+  <div class="consentimento-opcao">
+    <input id="consentimento" name="consentimento" type="checkbox" value="sim" required>
+    <label for="consentimento">Li e concordo com o uso dos meus dados pessoais para as finalidades descritas acima. *</label>
+  </div>
+</div>
+</fieldset>
+<p class="mensagem" id="mensagemFormulario" role="status"></p>
+<button class="botao" type="submit">FINALIZAR CADASTRO</button>
+</form>
+</section>
+
+<section id="telaSucesso" class="tela-sucesso" hidden>
+
+  <div class="icone-sucesso">
+    <img src="./img/logo.png" alt="Logotipo AAmaR">
+  </div>
+
+  <h2>Parabéns!</h2>
+
+  <p class="mensagem-sucesso">
+    <strong>Seus dados foram validados!</strong>
+  </p>
+
+  <div class="identificacao-sucesso">
+
+    <p class="nome-sucesso" id="nomeSucesso"></p>
+
+    <div class="detalhes-sucesso">
+      <p><strong>Cargo:</strong> <span id="cargoSucesso"></span></p>
+
+      <p><strong>Ministério:</strong> <span id="ministerioSucesso"></span></p>
+
+      <p><strong>Região:</strong> <span id="regiaoSucesso"></span></p>
+
+      <p><strong>Distrito:</strong> <span id="distritoSucesso"></span></p>
+
+      <p><strong>Clube/Sociedade:</strong> <span id="clubeSucesso"></span></p>
+    </div>
+
+  </div>
+
+  <div class="data-hora-sucesso">
+    <strong>Data e hora do cadastro:</strong>
+    <p id="dataHoraCadastro"></p>
+  </div>
+
+  <div class="nota-atencao">
+    <h3>ATENÇÃO!</h3>
+
+    <p>
+      Ao receber seu acesso, você terá 30 dias para inserir
+      sua carta de recomendação e o atestado de antecedentes
+      criminais no módulo Ranking.
+    </p>
+
+    <p>
+      O não preenchimento poderá ocasionar a suspensão
+      do seu acesso até a regularização.
+    </p>
+  </div>
+
+  <p class="assinatura">
+    Atenciosamente,<br>
+    <strong>Secretaria AAmaR</strong>
+  </p>
+
+  <button class="botao secundario" id="novoCadastro" type="button">
+    VOLTAR AO FORMULÁRIO
+  </button>
+
+</section>
+
+  <footer>
+    <p>ASSOCIAÇÃO AMAZONAS RORAIMA – AAmaR</p>
+  </footer>
+</body>
+</html>

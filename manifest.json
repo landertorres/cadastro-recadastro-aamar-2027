@@ -1,0 +1,24 @@
+
+{
+  "name": "Cadastro e Recadastro Anual 2027 - AAmaR",
+  "short_name": "Cadastro AAmaR",
+  "description": "Cadastro e Recadastro Anual de Diretores de Clubes e Diretores de Jovens.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
