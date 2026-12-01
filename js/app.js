@@ -230,10 +230,26 @@ console.log("Resultado do envio:", resultado);
 // VERIFICAR O RESULTADO DO ENVIO
 
 if (!resultado.configurado || !resultado.sucesso) {
-  mensagem.textContent =
-    resultado.erro ||
-    resultado.mensagem ||
-    "Não foi possível concluir o cadastro.";
+
+  const erro = resultado.erro || resultado.mensagem || "";
+
+  if (erro.includes("CPF já possui um cadastro")) {
+
+    mensagem.innerHTML = `
+      <strong>CPF JÁ CADASTRADO!</strong><br><br>
+      Este CPF já possui um cadastro em nosso sistema.
+      Não é permitido realizar outro cadastro com o mesmo CPF.
+    `;
+
+    mensagem.classList.add("erro-cpf-duplicado");
+
+  } else {
+
+    mensagem.textContent =
+      erro || "Não foi possível concluir o cadastro.";
+
+  }
+
   return;
 }
 
@@ -274,6 +290,58 @@ telaSucesso.hidden = false;
 console.log("Tela de boas-vindas exibida.");
 console.log("Nome:", document.getElementById("nomeSucesso").textContent);
 console.log("Tela visível:", !telaSucesso.hidden);
+});
+
+// ENVIAR CÓPIA DO CADASTRO POR E-MAIL
+
+document.getElementById("enviarCadastroEmail").addEventListener("click", () => {
+
+  const emailDestino = document.getElementById("emailDestino").value.trim();
+
+  if (!emailDestino) {
+    alert("Digite o e-mail de destino.");
+    return;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailDestino)) {
+    alert("Digite um endereço de e-mail válido.");
+    return;
+  }
+
+  const nome = document.getElementById("nomeSucesso").textContent;
+  const cargo = document.getElementById("cargoSucesso").textContent;
+  const ministerio = document.getElementById("ministerioSucesso").textContent;
+  const regiao = document.getElementById("regiaoSucesso").textContent;
+  const distrito = document.getElementById("distritoSucesso").textContent;
+  const clube = document.getElementById("clubeSucesso").textContent;
+  const dataHora = document.getElementById("dataHoraCadastro").textContent;
+
+  const assunto = "Cópia do meu cadastro - AAmaR 2027";
+
+  const corpo = `
+  Olá!
+
+  Segue a cópia dos dados do seu cadastro de 2027:
+
+  Nome completo: ${nome}
+  Cargo: ${cargo}
+  Ministério: ${ministerio}
+  Região: ${regiao}
+  Distrito: ${distrito}
+  Clube/Sociedade: ${clube}
+  Data e hora do cadastro: ${dataHora}
+
+  Atenciosamente,
+  Lander Torres
+  Coordenador SGC/S-JA AAmaR
+  `;
+
+  const link = "mailto:" + encodeURIComponent(emailDestino) +
+    "?subject=" + encodeURIComponent(assunto) +
+    "&body=" + encodeURIComponent(corpo);
+
+  window.location.href = link;
+
 });
 
 document.getElementById("novoCadastro").addEventListener("click", () => {
