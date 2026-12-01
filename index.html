@@ -147,7 +147,14 @@
           </div>
           <div class="campo">
             <label for="nome">Nome completo *</label>
-            <input id="nome" name="nome" type="text" maxlength="160"
+            <input
+            id="nome"
+            name="nome"
+             type="text"
+             maxlength="160"
+             style="text-transform: uppercase;"
+             oninput="this.value = this.value.toLocaleUpperCase('pt-BR')"
+> 
               placeholder="Digite seu nome completo" autocomplete="name" required>
           </div>
         </div>
@@ -265,6 +272,34 @@
       O não preenchimento poderá ocasionar a suspensão
       do seu acesso até a regularização.
     </p>
+  </div>
+
+  <div class="envio-email">
+
+  <h3>ENVIAR MEU CADASTRO POR E-MAIL</h3>
+
+  <p>
+    Se desejar, você pode enviar uma cópia dos seus dados
+    para o seu e-mail ou para outro endereço.
+  </p>
+
+  <label for="emailDestino">E-mail de destino:</label>
+
+  <input
+    type="email"
+    id="emailDestino"
+    placeholder="Digite o endereço de e-mail"
+    required
+  >
+
+  <button
+    class="botao secundario"
+    id="enviarCadastroEmail"
+    type="button"
+  >
+    ENVIAR MEU CADASTRO POR E-MAIL
+  </button>
+
   </div>
 
   <p class="assinatura">
