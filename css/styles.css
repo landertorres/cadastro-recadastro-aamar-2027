@@ -535,3 +535,20 @@ p {
     margin-top: 15px;
   }
 }
+/* RODAPÉ TOTALMENTE CENTRALIZADO */
+.rodape {
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 10px;
+  box-sizing: border-box;
+}
+
+.rodape p,
+.rodape small {
+  text-align: center;
+  margin: 5px 0;
+}
