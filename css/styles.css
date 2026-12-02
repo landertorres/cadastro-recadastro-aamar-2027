@@ -493,3 +493,45 @@ p {
     width: 38px;
   }
 }
+/* AJUSTE FINAL PARA CELULARES */
+@media screen and (max-width: 600px) {
+
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    padding: 8px;
+    box-sizing: border-box;
+  }
+
+  .container,
+  main,
+  .rodape {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .assinatura-triad {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .assinatura-triad img {
+    width: 55px;
+    max-width: 55px;
+    height: auto;
+  }
+
+  .texto-triad {
+    text-align: center;
+  }
+
+  .rodape {
+    padding: 15px 8px;
+    margin-top: 15px;
+  }
+}
